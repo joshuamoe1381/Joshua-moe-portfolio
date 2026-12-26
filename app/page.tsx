@@ -17,7 +17,7 @@ export default function HomePage() {
   return (
     <>
       <Hero
-        heroSrc={resolvePublicSrc("/media/joshua-hero.jpg")}
+        heroSrc={resolvePublicSrc("/media/joshua-hero.webp")}
         btsStills={stills}
       />
       <Showreel

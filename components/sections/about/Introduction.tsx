@@ -3,7 +3,7 @@ import { MediaFrame } from "@/components/ui/MediaFrame";
 import { resolvePublicSrc } from "@/lib/media";
 
 export function Introduction() {
-  const portraitSrc = resolvePublicSrc("/media/joshua-about.jpg");
+  const portraitSrc = resolvePublicSrc("/media/joshua-hero.webp");
 
   return (
     <section className="section-space border-t border-line">

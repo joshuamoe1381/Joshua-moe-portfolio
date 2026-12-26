@@ -11,7 +11,7 @@ export function LetsTalk() {
           href={mailto}
           className="group flex items-end justify-between gap-6"
         >
-          <span className="display-cta">Let&apos;s talk.</span>
+          <h2 className="display-cta">Let&apos;s talk.</h2>
           <span className="mb-3 hidden text-[clamp(2rem,5vw,4rem)] transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-2 group-hover:-translate-y-2 md:block">
             <Arrow />
           </span>

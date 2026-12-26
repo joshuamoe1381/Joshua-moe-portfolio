@@ -6,7 +6,6 @@ import { MediaFrame } from "@/components/ui/MediaFrame";
 import type { BtsStill } from "@/data/bts";
 import { cn } from "@/lib/cn";
 
-const GAP = 16;
 const INTERVAL_MS = 3800;
 
 function Chevron({ direction }: { direction: "prev" | "next" }) {
@@ -34,41 +33,55 @@ export function BtsCarousel({ stills }: { stills: BtsStill[] }) {
   const pausedRef = useRef(false);
   const loop = stills.length > 1 ? [...stills, ...stills] : stills;
 
-  const wrapLoop = useCallback(
+  /** Left edge of every slide, and the distance after which the loop repeats. */
+  const measure = useCallback(
     (el: HTMLDivElement) => {
-      if (stills.length < 2) return;
-      const half = el.scrollWidth / 2;
-      if (half <= 0) return;
-      if (el.scrollLeft >= half) el.scrollLeft -= half;
-      if (el.scrollLeft < 0) el.scrollLeft += half;
+      const slides = [...el.querySelectorAll<HTMLElement>("[data-slide]")];
+      const offsets = slides.map((s) => s.offsetLeft - slides[0].offsetLeft);
+      return { offsets, period: offsets[stills.length] ?? 0 };
     },
     [stills.length],
+  );
+
+  const wrapLoop = useCallback(
+    (el: HTMLDivElement) => {
+      const { period } = measure(el);
+      // Resting on the first copy is fine, so buttons can scroll onto it.
+      if (period > 0 && el.scrollLeft > period + 1) el.scrollLeft -= period;
+    },
+    [measure],
   );
 
   const go = useCallback(
     (direction: -1 | 1) => {
       const el = scrollerRef.current;
-      const slide = el?.querySelector<HTMLElement>("[data-slide]");
-      if (!el || !slide) return;
+      if (!el) return;
 
-      const step = slide.offsetWidth + GAP;
-      const half = el.scrollWidth / 2;
+      const { offsets, period } = measure(el);
+      if (period <= 0) return;
 
-      if (stills.length > 1 && half > 0) {
-        if (direction > 0 && el.scrollLeft + step >= half - 4) {
-          el.scrollLeft -= half;
-        }
-        if (direction < 0 && el.scrollLeft - step <= 4) {
-          el.scrollLeft += half;
-        }
+      const distance = (offset: number) => Math.abs(offset - el.scrollLeft);
+      let index = offsets.reduce(
+        (best, offset, i) =>
+          distance(offset) < distance(offsets[best]) ? i : best,
+        0,
+      );
+
+      // Jump to the identical slide in the other copy when there is no room.
+      if (direction > 0 && index >= stills.length) {
+        el.scrollLeft -= period;
+        index -= stills.length;
+      } else if (direction < 0 && index === 0) {
+        el.scrollLeft += period;
+        index += stills.length;
       }
 
-      el.scrollBy({
-        left: direction * step,
+      el.scrollTo({
+        left: offsets[index + direction],
         behavior: reduceMotion ? "auto" : "smooth",
       });
     },
-    [reduceMotion, stills.length],
+    [measure, reduceMotion, stills.length],
   );
 
   useEffect(() => {
@@ -99,7 +112,9 @@ export function BtsCarousel({ stills }: { stills: BtsStill[] }) {
       <div
         ref={scrollerRef}
         className="bts-scroller flex h-full snap-x snap-mandatory gap-4 overflow-x-auto select-none"
+        role="group"
         aria-label="Behind the scenes on set"
+        tabIndex={0}
         onScroll={() => {
           const el = scrollerRef.current;
           if (el) wrapLoop(el);
@@ -121,7 +136,7 @@ export function BtsCarousel({ stills }: { stills: BtsStill[] }) {
               seed={still.src}
               className="absolute inset-0 rounded-3xl"
               sizes="(min-width: 1024px) 42vw, 80vw"
-              priority={index === 0}
+              loading={index === 0 ? "eager" : "lazy"}
               objectPosition="center"
             />
           </div>

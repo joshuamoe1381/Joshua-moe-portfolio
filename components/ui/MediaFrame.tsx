@@ -12,7 +12,10 @@ type MediaFrameProps = {
   className?: string;
   imageClassName?: string;
   sizes?: string;
+  /** Preload at high priority. Only for the main image of the first view. */
   priority?: boolean;
+  /** "eager" for other images that are visible on first load. */
+  loading?: "lazy" | "eager";
   videoSrc?: string;
   placeholderLabel?: string;
   seed?: string;
@@ -26,6 +29,7 @@ export function MediaFrame({
   imageClassName,
   sizes = "100vw",
   priority = false,
+  loading,
   videoSrc,
   placeholderLabel,
   seed,
@@ -61,7 +65,9 @@ export function MediaFrame({
             alt={alt}
             fill
             sizes={sizes}
-            priority={priority}
+            preload={priority}
+            fetchPriority={priority ? "high" : undefined}
+            loading={priority ? undefined : loading}
             className={cn("object-cover", imageClassName)}
             style={objectPosition ? { objectPosition } : undefined}
             onError={() => setImageFailed(true)}

@@ -30,7 +30,6 @@ export function Showreel({
         )}
         sizes="100vw"
         objectPosition="center 45%"
-        priority
       />
       <div className="pointer-events-none absolute inset-0 bg-black/50 transition-colors duration-500 group-hover:bg-black/58" />
       <div className="pointer-events-none absolute inset-0 flex items-center justify-center px-8">
@@ -49,7 +48,7 @@ export function Showreel({
     >
       <div className="grid-page">
         <Reveal>
-          <p className="meta mb-10 text-ink-muted md:mb-12">My creative reel</p>
+          <h2 className="meta mb-10 text-ink-muted md:mb-12">My creative reel</h2>
         </Reveal>
         <Reveal y={20}>
           {videoUrl ? (

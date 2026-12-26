@@ -21,7 +21,7 @@ export const site = {
 export const mailto = `mailto:${site.email}`;
 
 export const creativeReel = {
-  poster: "/media/joshua-reel.jpg",
+  poster: "/media/joshua-reel.webp",
   videoUrl:
     "https://www.dropbox.com/scl/fi/0sfw8010jm7ksrdvsfgw0/CREATIVE-REEL.mp4?rlkey=cwvcno2e9auqfj269c5vmsqng&st=w3mv96vx&dl=0",
 };

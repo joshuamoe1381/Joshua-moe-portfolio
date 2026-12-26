@@ -21,9 +21,9 @@ function AboutRail({
       id={id}
       className="grid items-start gap-10 border-t border-line pt-16 md:pt-20 lg:grid-cols-12 lg:gap-8"
     >
-      <p className="meta text-ink-muted lg:sticky lg:top-28 lg:col-span-3">
+      <h2 className="meta text-ink-muted lg:sticky lg:top-28 lg:col-span-3">
         {label}
-      </p>
+      </h2>
       <div className="lg:col-span-9">{children}</div>
     </div>
   );
@@ -43,6 +43,8 @@ function ToolsTicker() {
         {loop.map((tool, index) => (
           <span
             key={`${tool}-${index}`}
+            // The second copy only makes the loop seamless.
+            aria-hidden={index >= tools.length || undefined}
             className="meta whitespace-nowrap px-6 text-ink-muted md:px-10"
           >
             {tool}
@@ -57,13 +59,13 @@ function ToolsTicker() {
 }
 
 export function About() {
-  const portraitSrc = resolvePublicSrc("/media/joshua-hero.jpg");
+  const portraitSrc = resolvePublicSrc("/media/joshua-hero.webp");
 
   return (
     <section id="about" className="section-space overflow-hidden border-t border-line">
       <div className="grid-page">
         <Reveal>
-          <p className="meta mb-10 text-ink-muted md:mb-14">{about.label}</p>
+          <h2 className="meta mb-10 text-ink-muted md:mb-14">{about.label}</h2>
         </Reveal>
 
         <Reveal>
@@ -167,7 +169,7 @@ export function About() {
 
         <Reveal className="mt-16 md:mt-20">
           <div className="border-t border-line pt-16 md:pt-20">
-            <p className="meta mb-10 text-ink-muted md:mb-12">Tools</p>
+            <h2 className="meta mb-10 text-ink-muted md:mb-12">Tools</h2>
             <ToolsTicker />
           </div>
         </Reveal>

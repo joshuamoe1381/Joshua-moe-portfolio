@@ -7,53 +7,29 @@ on:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
   group: pages
   cancel-in-progress: true
 
 jobs:
-  build:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-          cache: npm
-
-      - run: npm ci
-
-      - name: Determine base path
-        id: base
-        run: |
-          if [ -f CNAME ]; then
-            echo "path=" >> "$GITHUB_OUTPUT"
-          else
-            echo "path=/${{ github.event.repository.name }}" >> "$GITHUB_OUTPUT"
-          fi
-
-      - name: Build static site
-        env:
-          GITHUB_PAGES: "true"
-          NEXT_PUBLIC_BASE_PATH: ${{ steps.base.outputs.path }}
-          NEXT_PUBLIC_SITE_URL: https://joshuamoe.com
-        run: npm run build
-
-      - name: Upload artifact
-        uses: actions/upload-pages-artifact@v3
-        with:
-          path: ./out
+  # Same checks as on pull requests. They also build and upload the site.
+  checks:
+    name: Checks
+    uses: ./.github/workflows/checks.yml
 
   deploy:
-    needs: build
+    name: Deploy
+    needs: checks
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

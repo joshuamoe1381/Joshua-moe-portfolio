@@ -4,9 +4,9 @@
  * Add new work here. Cards on Home and /work are generated from this array.
  *
  * Media convention:
- *   /public/projects/<slug>/thumb.jpg   ‚Üê thumbnail still
- *   /public/projects/<slug>/logo.svg    ‚Üê WHITE client logo
- *   videoUrl                            ‚Üê hosted video link (opens in a new tab)
+ *   /public/projects/<slug>/thumb.webp  <- thumbnail still (WebP, 1024 px wide)
+ *   /public/projects/<slug>/logo.svg    <- WHITE client logo
+ *   videoUrl                            <- hosted video link (opens in a new tab)
  *
  * Clicking a tile opens `videoUrl` in a new tab when present.
  * Missing thumbnails fall back to a dark placeholder; the white logo still overlays.
@@ -78,9 +78,9 @@ function entry({
     challenge: pendingCopy,
     approach: pendingCopy,
     result: pendingCopy,
-    thumbnail: `${media}/thumb.jpg`,
+    thumbnail: `${media}/thumb.webp`,
     logo: `${media}/logo.svg`,
-    heroImage: `${media}/thumb.jpg`,
+    heroImage: `${media}/thumb.webp`,
     gallery: [],
     videoUrl,
     featured,

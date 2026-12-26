@@ -4,7 +4,7 @@ export function Capabilities() {
   return (
     <section className="section-space overflow-hidden border-t border-line">
       <div className="grid-page mb-10 md:mb-16">
-        <p className="meta text-ink-muted">Capabilities</p>
+        <h2 className="meta text-ink-muted">Capabilities</h2>
       </div>
 
       <div className="grid-page">

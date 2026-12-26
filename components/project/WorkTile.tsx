@@ -6,14 +6,15 @@ import { MediaFrame } from "@/components/ui/MediaFrame";
 import { getProjectHref, type Project } from "@/data/projects";
 import { cn } from "@/lib/cn";
 import { withBasePath } from "@/lib/base-path";
+import type { PublicImage } from "@/lib/media";
 
 export function WorkTile({
   project,
-  logoSrc,
+  logo,
   thumbnailSrc,
 }: {
   project: Project;
-  logoSrc?: string;
+  logo?: PublicImage;
   thumbnailSrc?: string;
 }) {
   const { setLabel } = useCursor();
@@ -35,16 +36,18 @@ export function WorkTile({
         sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
       />
       <div className="pointer-events-none absolute inset-0 bg-black/50 transition-colors duration-500 group-hover:bg-black/58" />
-      {logoSrc ? (
+      {logo ? (
         <div className="pointer-events-none absolute inset-0 flex items-center justify-center px-8 py-6 sm:px-10">
           {/* Logos must be supplied as white artwork. */}
           {/* SVG wordmarks stay on <img> to avoid next/image hydration mismatches. */}
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            src={withBasePath(logoSrc)}
+            src={withBasePath(logo.src)}
             alt=""
-            width={420}
-            height={140}
+            width={logo.width}
+            height={logo.height}
+            loading="lazy"
+            decoding="async"
             className="h-auto max-h-16 w-auto max-w-[72%] object-contain sm:max-h-20 lg:max-h-24"
           />
         </div>

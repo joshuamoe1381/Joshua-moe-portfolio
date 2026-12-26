@@ -9,7 +9,7 @@ export function SelectedWork() {
     <section id="selected-work" className="pt-[clamp(56px,7vw,96px)] pb-[clamp(88px,12vw,176px)]">
       <div className="grid-page">
         <Reveal>
-          <p className="meta mb-10 text-ink-muted md:mb-12">Selected work</p>
+          <h2 className="meta mb-10 text-ink-muted md:mb-12">Selected work</h2>
         </Reveal>
         <WorkGrid projects={projects} />
       </div>
