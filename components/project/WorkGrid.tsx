@@ -1,6 +1,6 @@
 import { WorkTile } from "@/components/project/WorkTile";
 import { type Project } from "@/data/projects";
-import { resolvePublicSrc } from "@/lib/media";
+import { resolvePublicLogo, resolvePublicSrc } from "@/lib/media";
 
 export function WorkGrid({ projects }: { projects: Project[] }) {
   return (
@@ -10,7 +10,7 @@ export function WorkGrid({ projects }: { projects: Project[] }) {
           key={project.slug}
           project={project}
           thumbnailSrc={resolvePublicSrc(project.thumbnail)}
-          logoSrc={resolvePublicSrc(project.logo)}
+          logo={resolvePublicLogo(project.logo)}
         />
       ))}
     </div>

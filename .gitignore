@@ -29,3 +29,8 @@ Thumbs.db
 *.swp
 *.swo   
 out/*
+
+# Test output
+/test-results/
+/playwright-report/
+*.tsbuildinfo

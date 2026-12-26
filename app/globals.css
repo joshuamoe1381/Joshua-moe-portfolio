@@ -7,7 +7,7 @@
   --bg-elevated: #111111;
   --ink: #f4f4f2;
   --ink-secondary: #a3a3a3;
-  --ink-muted: #6f6f6f;
+  --ink-muted: #808080;
   --line: rgba(255, 255, 255, 0.14);
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
 }
@@ -186,6 +186,14 @@ button {
   html.has-custom-cursor,
   html.has-custom-cursor * {
     cursor: none !important;
+  }
+}
+
+/* The exported HTML starts reveals at opacity 0, so this has to be CSS. */
+@media (prefers-reduced-motion: reduce), (scripting: none) {
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
   }
 }
 
