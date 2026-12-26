@@ -9,6 +9,15 @@ updates:
     groups:
       npm-minor-and-patch:
         update-types: [minor, patch]
+    ignore:
+      # Keep in step with the Node version in .github/workflows/checks.yml.
+      - dependency-name: "@types/node"
+        update-types: ["version-update:semver-major"]
+      # Remove these two once eslint-config-next and its plugins support them.
+      - dependency-name: typescript
+        update-types: ["version-update:semver-major"]
+      - dependency-name: eslint
+        update-types: ["version-update:semver-major"]
 
   - package-ecosystem: github-actions
     directory: /
