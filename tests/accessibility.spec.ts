@@ -85,7 +85,8 @@ test("reduced motion shows all content", async ({ page }) => {
   // Without scrolling: nothing may wait for a reveal.
   const hidden = await page.locator("main *").evaluateAll((nodes) =>
     nodes
-      .filter((node) => getComputedStyle(node).opacity === "0")
+      // motion writes a hidden start as 0.001, not 0.
+      .filter((node) => Number(getComputedStyle(node).opacity) < 0.02)
       .map((node) => node.textContent),
   );
   expect(hidden).toEqual([]);
