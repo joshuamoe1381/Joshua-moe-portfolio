@@ -216,15 +216,22 @@ test.describe("without JavaScript", () => {
       hero.getByText(site.availability),
     ]) {
       await expect(part).toBeVisible();
-      // toBeVisible() accepts opacity 0, so check that separately.
-      const opacity = await part.evaluate((element) => {
-        let value = 1;
-        for (let el: Element | null = element; el; el = el.parentElement) {
-          value *= Number(getComputedStyle(el).opacity);
-        }
-        return value;
-      });
-      expect(opacity).toBe(1);
+      // toBeVisible() accepts opacity 0 and ignores hidden children, so check
+      // the part and everything inside it, including inherited opacity.
+      const hidden = await part.evaluate((element) =>
+        [element, ...element.querySelectorAll("*")]
+          .filter((node) => {
+            let opacity = 1;
+            for (let el: Element | null = node; el; el = el.parentElement) {
+              opacity *= Number(getComputedStyle(el).opacity);
+            }
+            return (
+              opacity < 1 || !node.checkVisibility({ visibilityProperty: true })
+            );
+          })
+          .map((node) => node.outerHTML),
+      );
+      expect(hidden).toEqual([]);
     }
     await expect(
       hero.getByRole("img", { name: /director's chair/ }),
